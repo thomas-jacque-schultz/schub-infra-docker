@@ -1,0 +1,10 @@
+{
+  "patches": [
+    {
+      "file": "/data/kubejs/config/common.json",
+      "ops": [
+        { "$set": { "path": "$.packmode", "value": "expert" } }
+      ]
+    }
+  ]
+}
