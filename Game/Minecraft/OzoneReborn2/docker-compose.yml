@@ -64,6 +64,8 @@ services:
       MEMORY: "12G"
       DIFFICULTY: hard
       PATCH_DEFINITIONS: /patches/packmode-expert.json
+      ONLINE_MODE: "true"
+      ENFORCE_SECURE_PROFILE: "true"
     logging: *default-logging
     deploy:
       resources:
