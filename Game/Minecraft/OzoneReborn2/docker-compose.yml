@@ -64,8 +64,9 @@ services:
       MEMORY: "12G"
       DIFFICULTY: hard
       PATCH_DEFINITIONS: /patches/packmode-expert.json
-      ONLINE_MODE: "true"
-      ENFORCE_SECURE_PROFILE: "true"
+      # Provisoire : compte Microsoft bloqué, il joue sous « pisel ». Joignable seulement en LAN/VPN : ne pas ouvrir le port tant que c’est à false.
+      ONLINE_MODE: "false"
+      ENFORCE_SECURE_PROFILE: "false"
     logging: *default-logging
     deploy:
       resources:
