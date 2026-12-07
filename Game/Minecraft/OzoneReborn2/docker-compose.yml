@@ -1,0 +1,85 @@
+# Minecraft Ozone Skyblock Reborn 2 Stack Configuration for Docker Swarm
+
+# Volumes
+
+volumes:
+  minecraft_or2_data:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: /mnt/volume/Minecraft/OzoneReborn2
+
+# Secrets
+
+secrets:
+  MINECRAFT_RCON_PASSWORD:
+    external: true
+  MINECRAFT_CF_API_KEY:
+    external: true
+
+# Configs
+
+configs:
+  minecraft_or2_packmode_expert:
+    file: ./packmode-expert.json
+
+# Log Configuration
+
+x-logging:
+  &default-logging
+  driver: "json-file"
+  options:
+    tag: "{{.Name}}"
+    max-size: "50m"
+    max-file: "3"
+
+# Services
+
+services:
+
+  gaming-minecraft-ozone-reborn-2:
+    image: itzg/minecraft-server:java21
+    networks:
+      - schub
+    ports:
+      - "25990:25565"
+    volumes:
+      - minecraft_or2_data:/data
+    secrets:
+      - MINECRAFT_RCON_PASSWORD
+      - MINECRAFT_CF_API_KEY
+    configs:
+      - source: minecraft_or2_packmode_expert
+        target: /patches/packmode-expert.json
+    environment:
+      EULA: "TRUE"
+      ENABLE_RCON: "true"
+      RCON_PASSWORD_FILE: /run/secrets/MINECRAFT_RCON_PASSWORD
+      RCON_PORT: "25875"
+      TYPE: AUTO_CURSEFORGE
+      CF_SLUG: ozone-skyblock-reborn-2
+      CF_API_KEY_FILE: /run/secrets/MINECRAFT_CF_API_KEY
+      CF_FORCE_INCLUDE_MODS: ctm
+      MEMORY: "12G"
+      DIFFICULTY: hard
+      PATCH_DEFINITIONS: /patches/packmode-expert.json
+      # Provisoire : compte Microsoft bloqué, il joue sous « pisel ». Joignable seulement en LAN/VPN : ne pas ouvrir le port tant que c’est à false.
+      ONLINE_MODE: "false"
+      ENFORCE_SECURE_PROFILE: "false"
+    logging: *default-logging
+    deploy:
+      resources:
+        limits:
+          memory: 16G
+      restart_policy:
+        condition: any
+      placement:
+        constraints:
+          - node.labels.name == loki
+
+# Networks
+
+networks:
+  schub:
+    external: true
