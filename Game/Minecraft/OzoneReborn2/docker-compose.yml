@@ -61,6 +61,8 @@ services:
       CF_SLUG: ozone-skyblock-reborn-2
       CF_API_KEY_FILE: /run/secrets/MINECRAFT_CF_API_KEY
       CF_FORCE_INCLUDE_MODS: ctm
+      # force_load_mode passé à "always" à la main : les claims FTB Chunks restent chargés hors ligne
+      CF_OVERRIDES_EXCLUSIONS: config/ftbchunks-world.snbt
       MEMORY: "12G"
       DIFFICULTY: hard
       PATCH_DEFINITIONS: /patches/packmode-expert.json
