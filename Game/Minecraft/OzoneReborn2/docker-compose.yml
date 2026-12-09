@@ -65,6 +65,7 @@ services:
       CF_OVERRIDES_EXCLUSIONS: config/ftbchunks-world.snbt
       MEMORY: "12G"
       DIFFICULTY: hard
+      ALLOW_FLIGHT: "true"
       PATCH_DEFINITIONS: /patches/packmode-expert.json
       # Provisoire : compte Microsoft bloqué, il joue sous « pisel ». Joignable seulement en LAN/VPN : ne pas ouvrir le port tant que c’est à false.
       ONLINE_MODE: "false"
